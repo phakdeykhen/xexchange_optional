@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>API Test</title>
+</head>
+<body>
+  <h1>Test Fetch Categories</h1>
+  <button onclick="fetchCategories()">Fetch Categories</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function fetchCategories() {
+      const output = document.getElementById('output');
+
+      try {
+        const response = await fetch('https://api.kpkit.info/api/categories', {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest',
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("✅ Categories:", data);
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        console.error("❌ Fetch error:", error);
+        output.textContent = `❌ Error: ${error.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
